@@ -1,0 +1,26 @@
+name: homifi-services
+services:
+  homifi-backend:
+    container_name: 'homifi-backend'
+    build: ./homifi_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./homifi_backend/:/usr/src/homifi_backend/
+    ports:
+      - 8000:8000
+    env_file:
+      - ./homifi_backend/.env
+    depends_on:
+      - homifi-db
+  homifi-db:
+    container_name: 'homifi-db'
+    image: postgres:17.4
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=homifi
+
+volumes:
+  postgres_data:

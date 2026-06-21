@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+    --color-homifi: #1dbf73;
+    --color-homifi-dark: #048247;
+}
